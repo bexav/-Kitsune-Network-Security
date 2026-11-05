@@ -1,0 +1,16 @@
+{
+  "experiment": "5% contamination",
+  "seed": 7,
+  "total_training_rows": 100,
+  "malicious_rows": 5,
+  "actual_contamination_percent": 5.0,
+  "replaced_positions_zero_based": [
+    6,
+    19,
+    41,
+    50,
+    83
+  ],
+  "evaluation_sha256": "a8ddf185520e8c66ef3349065e12d0570866a93e8e76f43ed207239dd9099f70",
+  "input_type": "demo_or_user_supplied"
+}
