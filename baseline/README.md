@@ -31,3 +31,26 @@ have not yet been completed.
 - Run clean training and evaluation experiments.
 - Export anomaly scores for Aidan's evaluation.
 - Compare clean and contaminated training.
+
+
+### Preliminary Baseline Progress
+
+- [x] Installed Python 3.11.9.
+- [x] Created a Python virtual environment.
+- [x] Installed compatible NumPy and pandas versions.
+- [x] Successfully imported the original KitNET implementation.
+- [x] Executed a synthetic KitNET training smoke test.
+- [x] Confirmed KitNET reached execute mode.
+- [x] Generated a finite anomaly score: 30.004454302317647.
+- [x] Uploaded the test script and execution log to GitHub.
+
+### Evidence
+
+- baseline/baseline_smoketest.py
+- baseline/baseline_smoketest_script.log
+
+### Limitations
+
+The current test uses synthetic feature vectors.
+The clean SYN DoS and ARP MITM baseline experiments
+have not yet been completed.
