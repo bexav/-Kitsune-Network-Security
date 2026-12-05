@@ -1,43 +1,104 @@
-# Kitsune Network Security Project
+Kitsune Network Security Project
 
-**Rutgers ECE 424 — Fall 2026**
+Rutgers ECE 424 — Fall 2026
 
-**Project:** Training-Data Contamination in Kitsune Network Intrusion Detection
+Project: Training-Data Contamination in Kitsune Network Intrusion Detection
 
-**Team:** Xavier Martinez, Breyson Tacza, Aidan Yurick
+Team: Xavier Martinez, Breyson Tacza, Aidan Yurick
 
-## Project Objective
+Project Objective
 
 We are investigating how malicious network traffic introduced during KitNET's training period affects its ability to detect future network attacks.
 
-We will compare clean training against 1%, 5%, and 10% malicious training-data contamination using ROC-AUC, TPR, FPR, and FNR.
+We plan to compare clean training against 1%, 5%, and 10% training-data contamination using ROC-AUC, TPR, FPR, and FNR.
 
 All experiments use offline, approved datasets.
 
----
+1. Breyson — Baseline Implementation
 
-## 1. Breyson — Baseline Implementation
+Responsibility: Get the original KitNET model working with clean training data and save the results for the group's experiments.
 
-**Your responsibility:** Establish a working Kitsune/KitNET baseline using clean training data.
+Completed
 
-### Tasks
+Downloaded the original KitNET-py implementation and Mirai dataset.
 
-- [ ] Obtain the original Kitsune/KitNET source code and compatible public network-traffic feature dataset.
-- [ ] Document the original repository, dataset source, and any modifications.
-- [ ] Implement a script called `run_baseline.py` that loads the feature data, initializes KitNET, trains on clean benign traffic, and produces anomaly scores on held-out evaluation data.
-- [ ] Save baseline anomaly scores in `outputs/baseline_scores.csv`.
-- [ ] Verify that training completes and evaluation produces finite anomaly scores.
-- [ ] Save terminal output to `logs/baseline_sanity.log`.
+Documented the original repository, dataset, and source-file SHA-256 hashes.
 
-### Deliverables
+Created baseline/run_baseline.py to run KitNET on real network traffic features.
 
-- `baseline/run_baseline.py`
-- `baseline/README.md` with installation and execution instructions
-- `outputs/baseline_scores.csv`
-- `logs/baseline_sanity.log`
+Trained the model using clean data without learning from the evaluation set.
 
-**Important:** Coordinate with Xavier so the CSV feature columns match the contamination pipeline. KitNET must receive compatible numerical features in the correct order.
+Generated anomaly scores and saved them in outputs/baseline_scores.csv.
 
+Verified that all expected periods were processed and all scores were finite.
+
+Saved the execution log in logs/baseline_sanity.log.
+
+Added the experiment settings and results to outputs/baseline_manifest.json.
+
+Updated baseline/README.md with installation and execution instructions.
+
+Baseline Results
+
+The original KitNET model ran successfully using 100,000 Mirai observations with 115 features.
+
+Metric
+
+Result
+
+Total observations
+
+100,000
+
+Features
+
+115
+
+Evaluation scores
+
+37,338
+
+Validation threshold
+
+0.03786448
+
+Event-period ROC-AUC
+
+0.93046
+
+Benign alert rate
+
+2.17%
+
+Post-activation alert rate
+
+86.26%
+
+Runtime
+
+50.98 seconds
+
+The model generally produced low anomaly scores during the benign period and higher scores after malware activation.
+
+These results use event-period labels rather than verified packet-level attack labels. They show how the clean model performed, not how contamination affects detection.
+
+Files
+
+baseline/run_baseline.py
+
+baseline/README.md
+
+baseline/requirements-baseline.txt
+
+outputs/baseline_scores.csv
+
+outputs/baseline_validation_scores.csv
+
+outputs/baseline_event_period_labels.csv
+
+outputs/baseline_manifest.json
+
+logs/baseline_sanity.log
 ---
 
 ## 2. Aidan — Evaluation and Metrics
