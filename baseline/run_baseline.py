@@ -162,10 +162,15 @@ def run(args: argparse.Namespace) -> None:
     duration = time.perf_counter() - start
     manifest = {
         "scope": "clean_mirai_event_period_baseline",
-        "feature_csv": str(args.features.resolve()),
+        "feature_csv": args.features.name,
         "feature_sha256": sha256(args.features),
-        "kitnet_source_directory": str(args.kitnet_dir.resolve()),
-        "kitnet_commit": "RECORD_ACTUAL_SOURCE_COMMIT_BEFORE_SUBMISSION",
+        "kitnet_source_directory": args.kitnet_dir.resolve().name,
+        "kitnet_source_repository": "https://github.com/ymirsky/KitNET-py",
+        "kitnet_commit": None,  # Unverified; do not invent a Git commit ID.
+        "kitnet_source_file_sha256": {
+            name: sha256(args.kitnet_dir / name)
+            for name in ("KitNET.py", "dA.py", "corClust.py", "utils.py")
+        },
         "features": args.expected_features,
         "total_rows": rows_processed,
         "maximum_autoencoder_size": 10,
