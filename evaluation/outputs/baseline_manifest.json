@@ -1,0 +1,59 @@
+{
+  "scope": "clean_mirai_event_period_baseline",
+  "feature_csv": "dataset/mirai3.csv (relative to extracted original KitNET-py folder)",
+  "feature_sha256": "be168322cef5a95791425b92600fc7d9882c2284cd9aae37d50e160622689362",
+  "kitnet_source_directory": "KitNET-py-master (external original source; not included in student repository)",
+  "kitnet_commit": null,
+  "features": 115,
+  "total_rows": 100000,
+  "maximum_autoencoder_size": 10,
+  "FM_grace_period_parameter": 5000,
+  "AD_grace_period_parameter": 50000,
+  "periods_zero_based_half_open": [
+    {
+      "name": "feature_mapping",
+      "start": 0,
+      "end": 5001
+    },
+    {
+      "name": "autoencoder_training",
+      "start": 5001,
+      "end": 55001
+    },
+    {
+      "name": "threshold_validation",
+      "start": 55001,
+      "end": 60000
+    },
+    {
+      "name": "benign_evaluation",
+      "start": 60000,
+      "end": 70000
+    },
+    {
+      "name": "excluded_transition",
+      "start": 70000,
+      "end": 72662
+    },
+    {
+      "name": "post_activation_evaluation",
+      "start": 72662,
+      "end": 100000
+    }
+  ],
+  "threshold_method": "95th percentile of separate benign validation period",
+  "threshold": 0.037864475547233774,
+  "validation_rows": 4999,
+  "evaluation_rows": 37338,
+  "evaluation_labels": "Event-period proxy (NOT packet-level ground truth)",
+  "elapsed_seconds": 50.98014929983765,
+  "kitnet_source_repository": "https://github.com/ymirsky/KitNET-py",
+  "kitnet_source_file_sha256": {
+    "KitNET.py": "09f8544c62c3d7a7954c29f632a114bfc92d233b9aac3635f5551d0ed9aa43e3",
+    "dA.py": "1117682e8370bd7fdefdee3bd05ccc68f9e405768818a39b6c5c52ee501cbc47",
+    "corClust.py": "622406f98df3f547e20b739baeb68a71dd6abcdadd0a9c1f8a0526c98bc93853",
+    "utils.py": "a12d53638ed1eae451647c6d587870b20bb36b23459f63cea9c94268400fef18"
+  },
+  "source_provenance_note": "Original source downloaded as GitHub ZIP on 2026-12-05; commit ID not recorded. Source SHA-256 fingerprints identify exact local files.",
+  "shared_manifest_note": "Paths normalized for publication after successful run; dataset hash, source hashes, split, threshold and counts are the verification evidence."
+}
