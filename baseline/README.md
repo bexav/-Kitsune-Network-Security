@@ -1,81 +1,69 @@
 # N01 — Clean KitNET baseline (Breyson)
 
 **Course:** Rutgers ECE 424, Fall 2026  
-**Research:** Training-data contamination in Kitsune/KitNET intrusion detection
+**Project:** Training-data contamination in Kitsune/KitNET  
+**Scope:** Clean baseline on original Mirai pre-extracted numeric features. Not a contaminated run or packet-level attack classification.
 
-## Current evidence status
+## Status as of December 5, 2026
 
-- **Verified in this shared repository:** `baseline_smoketest.py` and `baseline_smoketest_script.log` confirm the original KitNET library ran on *synthetic* 3-feature observations and produced the finite score `30.004454302317647`.
-- **Reported separately in the team's presentation:** a 100,000-row, 115-feature clean Mirai baseline with a saved plot, real anomaly scores, and an execution log.
-- **Not present in the supplied repository ZIP:** the original real-feature CSV or PCAP/feature extractor, `baseline_mirai.png`, `baseline_scores.csv`, `baseline_run_v2.log`, dataset/source checksums, and the original working `example.py`/compatibility edits. **Do not claim the real run has been reproduced from this ZIP yet.**
-- **New reproducibility runner:** `run_baseline.py` implements the *documented* Mirai split and saves score/label CSVs and a run log. Its file handling was tested using a simulated KitNET interface. **It has NOT been validated on actual KitNET/Mirai data in this review.** Prefer your previously working example + actual outputs, if available; compare output values before replacing it.
+**Completed and verified:** The original KitNET model processed 100,000 ordered Mirai feature rows (115 features per row), with a fresh model and no evaluation-row training. The actual saved CSVs, manifest, and run log were inspected for consistent row indices, finite scores, and a validation-derived threshold. The local execution log ended with `PASS: all expected periods present; all scores finite`.
 
-## Original algorithm
+| Evidence | Result |
+| --- | ---: |
+| Feature rows | 100,000 |
+| Features | 115 |
+| Feature-mapping phase | 5,001 rows |
+| Autoencoder-training phase | 50,000 rows |
+| Threshold-validation phase | 4,999 rows |
+| Held-out benign evaluation | 10,000 rows |
+| Excluded transition interval | 2,662 rows |
+| Post-activation evaluation | 27,338 rows |
+| Combined evaluation score rows | 37,338 |
+| 95th-percentile validation threshold | 0.037864475547233774 |
+| Local run duration | 50.98 seconds |
 
-The model comes from Yisroel Mirsky's original [KitNET-py](https://github.com/ymirsky/KitNET-py), not from this student repo. It requires at least `KitNET.py`, `corClust.py`, `dA.py`, and `utils.py` in the external original source folder. Use the recorded original Git commit and preserve attribution (MIT licensed). If your working baseline used the full [Kitsune-py](https://github.com/ymirsky/Kitsune-py) PCAP pipeline, preserve that code path as the **primary** reproduction and do not confuse PCAP input with already extracted numerical features.
+For context, an *event-period proxy* ROC-AUC computed from the supplied scores and period labels was **0.93046**, with 2.17% of held-out benign evaluation rows and 86.26% of post-activation evaluation rows exceeding the threshold. The `1` labels mean *observations from the post-activation period*, **not verified per-packet malware ground truth**. The baseline alone does not establish the impact of training-data contamination.
 
-## Requirements
+## Files to share
 
-- Python **3.11** (original work used Python 3.11.9)
-- NumPy **1.26.4** and SciPy (original KitNET `corClust.py` needs SciPy)
-- Original KitNET source code downloaded separately; **not bundled in this repository**
-- Approved **pre-extracted numeric feature CSV** with 100,000 rows and 115 columns, in the original consistent feature order. A single header row is allowed. There must be no index column or label column.
+- `baseline/run_baseline.py`: reproducible clean-baseline runner, using the original KitNET model.
+- `baseline/requirements-baseline.txt`: Python dependencies.
+- `outputs/baseline_scores.csv`: 37,338 rows, `row_index,anomaly_score`.
+- `outputs/baseline_event_period_labels.csv`: exactly matching 37,338 rows, `row_index,label`.
+- `outputs/baseline_validation_scores.csv`: 4,999 held-out validation rows.
+- `outputs/baseline_manifest.json`: parameters, data SHA-256, source-file SHA-256, split and threshold.
+- `logs/baseline_sanity.log`: successful run trace; published copy redacts local Windows directory paths without changing run results.
+- Existing synthetic `baseline/baseline_smoketest.py` and its log remain separate from real Mirai evidence.
 
-From your environment:
+## Reproduce locally
+
+The external original code is from **[ymirsky/KitNET-py](https://github.com/ymirsky/KitNET-py)**. It is not copied into the student repository. Download the original source ZIP and extract `dataset.zip` to get `dataset/mirai3.csv`, or use a dataset with the **same SHA-256** documented in the manifest. Keep feature order intact. A changed dataset or changed KitNET source may produce different results.
+
+Use **Python 3.11**. From a folder containing `baseline/` and with the original KitNET source and extracted dataset accessible:
 
 ```powershell
-python -m pip install -r baseline/requirements-baseline.txt
+py -3.11 -m pip install -r .\baseline\requirements-baseline.txt
+py -3.11 .\baseline\run_baseline.py --features .\dataset\mirai3.csv --kitnet-dir .
 ```
 
-## Running the Mirai clean baseline
-
-From the **root** of the student repository, replace the two example paths with the paths on your PC:
+The command above is for the local layout where `baseline/`, `dataset/`, and `KitNET.py` are together in the original KitNET-py folder. For a cloned student repository, pass explicit paths to the downloaded original source and its dataset:
 
 ```powershell
-python baseline/run_baseline.py --features "C:\path\to\mirai_features.csv" --kitnet-dir "C:\path\to\KitNET-py"
+py -3.11 .\baseline\run_baseline.py --features "C:\path\to\KitNET-py\dataset\mirai3.csv" --kitnet-dir "C:\path\to\KitNET-py"
 ```
 
-The runner recreates a **new** model with max autoencoder size 10, FM grace period parameter 5000, and AD grace period parameter 50000, then processes each row in order without training on final evaluation rows. The original KitNET uses an inclusive grace-period counter: this yields the 5,001-row feature mapping stage and 50,000-row autoencoder training stage described in our slides.
+The runner creates new `outputs/` score/label/manifest files and `logs/baseline_sanity.log` relative to its surrounding project directory (unless paths are overridden). The shared `baseline_manifest.json` was normalized for publication to avoid storing a private Windows path. The source commit ID was not verified, so `kitnet_commit` is deliberately `null`; the **actual four source-file SHA-256 fingerprints** are recorded instead. Rerunning the experiment will replace the output files and update runtime metadata.
 
-Split of the 100,000 ordered rows (zero-based index; start inclusive, end exclusive):
+## Exact data and source identification
 
-| Stage | Start | End exclusive | Rows |
-|---|---:|---:|---:|
-| Feature mapping | 0 | 5,001 | 5,001 |
-| Autoencoder training | 5,001 | 55,001 | 50,000 |
-| Clean threshold validation | 55,001 | 60,000 | 4,999 |
-| Benign evaluation | 60,000 | 70,000 | 10,000 |
-| Excluded transition | 70,000 | 72,662 | 2,662 |
-| Post-activation evaluation | 72,662 | 100,000 | 27,338 |
-
-The runner writes:
-
-- `outputs/baseline_scores.csv` — `row_index,anomaly_score`, **37,338 evaluation observations**, with original zero-based row indices; this is compatible with Aidan's `evaluation/evaluate.py`.
-- `outputs/baseline_event_period_labels.csv` — `row_index,label`, with `0` for the benign evaluation period and `1` for the post-activation period. **These are EVENT-PERIOD PROXY LABELS, not packet-level ground truth.**
-- `outputs/baseline_validation_scores.csv` — the **4,999 separate clean validation scores** used for threshold selection.
-- `outputs/baseline_manifest.json` — source checksum, configurations, split metadata, and threshold.
-- `logs/baseline_sanity.log` — run trace, status and finite-score validation.
-
-Threshold = **95th percentile** of separate clean validation scores, not calculated from held-out evaluation examples. The runner **does not claim** to produce packet-level detection metrics.
+- Dataset: `dataset/mirai3.csv` (100,000 rows × 115 numeric features)
+- Dataset SHA-256: `be168322cef5a95791425b92600fc7d9882c2284cd9aae37d50e160622689362`
+- Source origin: <https://github.com/ymirsky/KitNET-py>
+- Source files: see `outputs/baseline_manifest.json` for individual file hashes; Git commit ID unknown.
+- Dataset is **not included** in the student repository. Preserve its source and SHA-256; do not upload proprietary or restricted captures.
 
 ## Handoff to Aidan and Xavier
 
-1. Save the actual verified score CSV and its **matching labels** for Aidan. `evaluate.py` expects both files to have identical `row_index` values; do not change row ordering.
-2. Record the fixed threshold from `baseline_manifest.json`. From the `evaluation` folder, Aidan can run (substitute the actual threshold):
+The baseline evaluation score CSV and event-period label CSV use identical original zero-based `row_index` values; retain row ordering. Aidan's `evaluation/evaluate.py` can load the shared output files with the validated threshold `0.037864475547233774`.
 
-   ```powershell
-   python evaluate.py --labels ../outputs/baseline_event_period_labels.csv --scores ../outputs/baseline_scores.csv --threshold ACTUAL_THRESHOLD
-   ```
-
-3. Supply the clean pre-extracted training features (or the precise feature extraction pipeline and dataset identity) to Xavier. Every contaminated run must reuse the same feature order, clean validation/evaluation rows, split, and model settings. Model weights and feature mapping must be reset for each condition.
-4. Keep synthetic smoke test outputs clearly separate from *real* KitNET results. Do not use the demo `data/benign.csv`, `data/attack.csv` or `data/evaluation.csv` to claim real network detection performance.
-
-## Final real-run verification checklist
-
-- [ ] Locate original working `example.py` / full source and record the original commit and compatibility changes.
-- [ ] Locate real Mirai dataset or feature CSV and record its SHA-256 checksum and data source.
-- [ ] Reconcile prior saved `baseline_mirai.png`, `baseline_scores.csv`, and `baseline_run_v2.log` with the exact run script, threshold, and feature order.
-- [ ] Run or otherwise independently reproduce the baseline with the actual original KitNET and the real Mirai feature data.
-- [ ] Verify the exact row counts, saved score CSV, all finite anomaly scores, threshold, and selected baseline statistics.
-- [ ] Commit only checked, attributed, appropriately sized result files and logs to GitHub. If the dataset is too large or restricted to redistribute, archive it where allowed and record its source and hash instead of committing it.
-- [ ] Inform Xavier and Aidan of the location and schema of the verified baseline outputs.
+Xavier's contamination study requires additional independent experimental runs using the same feature order, clean validation/evaluation splits, and freshly initialized models. **No trained contamination comparison is claimed by this baseline submission.**
