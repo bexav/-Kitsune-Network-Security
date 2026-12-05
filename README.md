@@ -1,12 +1,12 @@
-Kitsune Network Security Project
+# Kitsune Network Security Project
 
-Rutgers ECE 424 — Fall 2026
+**Rutgers ECE 424 — Fall 2026**
 
-Project: Training-Data Contamination in Kitsune Network Intrusion Detection
+**Project:** Training-Data Contamination in Kitsune Network Intrusion Detection
 
-Team: Xavier Martinez, Breyson Tacza, Aidan Yurick
+**Team:** Xavier Martinez, Breyson Tacza, Aidan Yurick
 
-Project Objective
+## Project Objective
 
 We are investigating how malicious network traffic introduced during KitNET's training period affects its ability to detect future network attacks.
 
@@ -14,91 +14,54 @@ We plan to compare clean training against 1%, 5%, and 10% training-data contamin
 
 All experiments use offline, approved datasets.
 
-1. Breyson — Baseline Implementation
+---
 
-Responsibility: Get the original KitNET model working with clean training data and save the results for the group's experiments.
+## 1. Breyson — Baseline Implementation
 
-Completed
+**Responsibility:** Get the original KitNET model working with clean training data and save the results for the group's experiments.
 
-Downloaded the original KitNET-py implementation and Mirai dataset.
+### Completed
 
-Documented the original repository, dataset, and source-file SHA-256 hashes.
+- [x] Downloaded the original KitNET-py implementation and Mirai dataset.
+- [x] Documented the original repository, dataset, and source-file SHA-256 hashes.
+- [x] Created `baseline/run_baseline.py` to run KitNET on real network traffic features.
+- [x] Trained the model using clean data without learning from the evaluation set.
+- [x] Generated anomaly scores and saved them in `outputs/baseline_scores.csv`.
+- [x] Verified that all expected periods were processed and all scores were finite.
+- [x] Saved the execution log in `logs/baseline_sanity.log`.
+- [x] Added the experiment settings and results to `outputs/baseline_manifest.json`.
+- [x] Updated `baseline/README.md` with installation and execution instructions.
 
-Created baseline/run_baseline.py to run KitNET on real network traffic features.
-
-Trained the model using clean data without learning from the evaluation set.
-
-Generated anomaly scores and saved them in outputs/baseline_scores.csv.
-
-Verified that all expected periods were processed and all scores were finite.
-
-Saved the execution log in logs/baseline_sanity.log.
-
-Added the experiment settings and results to outputs/baseline_manifest.json.
-
-Updated baseline/README.md with installation and execution instructions.
-
-Baseline Results
+### Baseline Results
 
 The original KitNET model ran successfully using 100,000 Mirai observations with 115 features.
 
-Metric
-
-Result
-
-Total observations
-
-100,000
-
-Features
-
-115
-
-Evaluation scores
-
-37,338
-
-Validation threshold
-
-0.03786448
-
-Event-period ROC-AUC
-
-0.93046
-
-Benign alert rate
-
-2.17%
-
-Post-activation alert rate
-
-86.26%
-
-Runtime
-
-50.98 seconds
+| Metric | Result |
+|---|---|
+| Total observations | 100,000 |
+| Features | 115 |
+| Evaluation scores | 37,338 |
+| Validation threshold | 0.03786448 |
+| Event-period ROC-AUC | 0.93046 |
+| Benign alert rate | 2.17% |
+| Post-activation alert rate | 86.26% |
+| Runtime | 50.98 seconds |
 
 The model generally produced low anomaly scores during the benign period and higher scores after malware activation.
 
 These results use event-period labels rather than verified packet-level attack labels. They show how the clean model performed, not how contamination affects detection.
 
-Files
+### Files
 
-baseline/run_baseline.py
+- `baseline/run_baseline.py`
+- `baseline/README.md`
+- `baseline/requirements-baseline.txt`
+- `outputs/baseline_scores.csv`
+- `outputs/baseline_validation_scores.csv`
+- `outputs/baseline_event_period_labels.csv`
+- `outputs/baseline_manifest.json`
+- `logs/baseline_sanity.log`
 
-baseline/README.md
-
-baseline/requirements-baseline.txt
-
-outputs/baseline_scores.csv
-
-outputs/baseline_validation_scores.csv
-
-outputs/baseline_event_period_labels.csv
-
-outputs/baseline_manifest.json
-
-logs/baseline_sanity.log
 ---
 
 ## 2. Aidan — Evaluation and Metrics
