@@ -1,0 +1,25 @@
+Publication copy: local absolute paths replaced with portable descriptions; run output and numbers unchanged.
+N01 clean Mirai baseline (pre-extracted numerical features)
+Features: dataset/mirai3.csv (relative to original KitNET-py folder)
+Feature SHA-256: be168322cef5a95791425b92600fc7d9882c2284cd9aae37d50e160622689362
+KitNET source directory: KitNET-py-master (local source directory)
+KitNET configuration: maxAE=10, FMgrace=5000, ADgrace=50000
+Model: NEW instance, clean training. No test-set learning.
+WARNING: labels below identify event periods, NOT verified attack packets.
+Feature-Mapper: train-mode, Anomaly-Detector: off-mode
+The Feature-Mapper found a mapping: 115 features to 17 autoencoders.
+Feature-Mapper: execute-mode, Anomaly-Detector: train-mode
+Processed 20,000 feature rows
+Processed 40,000 feature rows
+Feature-Mapper: execute-mode, Anomaly-Detector: exeute-mode
+Processed 60,000 feature rows
+Processed 80,000 feature rows
+Processed 100,000 feature rows
+Processed 100,000 rows; evaluation 37,338 rows
+Validation 95th-percentile threshold: 0.03786447555
+Wrote: outputs/baseline_scores.csv
+Wrote: outputs/baseline_event_period_labels.csv
+Wrote: outputs/baseline_validation_scores.csv
+Wrote: outputs/baseline_manifest.json
+Processing duration: 50.98 seconds
+PASS: all expected periods present; all scores finite
