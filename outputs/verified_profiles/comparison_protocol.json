@@ -1,0 +1,40 @@
+{
+  "splits_zero_based_end_exclusive": {
+    "mapping": [
+      0,
+      5001
+    ],
+    "training": [
+      5001,
+      55001
+    ],
+    "validation": [
+      55001,
+      60000
+    ],
+    "benign_eval": [
+      60000,
+      70000
+    ],
+    "excluded": [
+      70000,
+      75000
+    ],
+    "replacement_source": [
+      75000,
+      85000
+    ],
+    "post_eval": [
+      85000,
+      100000
+    ]
+  },
+  "dataset_sha256": "be168322cef5a95791425b92600fc7d9882c2284cd9aae37d50e160622689362",
+  "seed": 7,
+  "rng": "numpy.default_rng",
+  "python": "3.11.9",
+  "threshold": "95th percentile of each model validation scores",
+  "max_autoencoder_size": 10,
+  "packet_labels_available": false,
+  "note": "New replication; exact original comparison indices unavailable."
+}
