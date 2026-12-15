@@ -88,3 +88,19 @@ https://github.com/ymirsky/KitNET-py
 
 Verified experiment commit:
 19d14f126f02703a5e4e5eaa73c812749173fdb8
+
+### Exact Upstream Version
+
+KitNET-py commit:
+02eb5e804568ee9f3968d4fc5bdfd37a9c0bc190
+
+Mirai dataset SHA-256:
+be168322cef5a95791425b92600fc7d9882c2284cd9aae37d50e160622689362
+
+Python: 3.11.9
+Random seed: 7
+Maximum autoencoder size: 10
+
+Threshold: 95th percentile of each model's
+benign validation scores.
+
